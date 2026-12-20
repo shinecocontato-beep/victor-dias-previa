@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-letra="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F6FA">
+<meta name="robots" content="noindex">
+<title>Victor Dias, carros na Chevrolet Automec em Indaiatuba</title>
+<meta name="description" content="Veja o carro por todos os lados e chame o Victor no WhatsApp já dizendo o que quer saber.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fontes/BarlowCondensed-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/Inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>try{var l=localStorage.getItem("letra");if(l==="1"||l==="2")document.documentElement.dataset.letra=l}catch(e){}</script>
+<script src="carros.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-esq" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.400-4.300A8 8 0 1 1 8.300 18.700z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><path d="M9 9.500c.5 2.300 2.200 4 4.500 4.800l1.300-1.300-1.800-.9-.8.700c-.9-.4-1.600-1.100-2-2l.7-.8-.9-1.800z" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.500" fill="currentColor"/></symbol>
+</svg>
+
+<a class="pular" href="#pergunte">Ir para o que você quer saber</a>
+
+<header class="topo">
+  <p class="nome">Victor Dias</p>
+  <div class="ajustes" hidden>
+    <button type="button" id="letra">Aumentar letra</button>
+    <button type="button" id="tema" aria-pressed="false">Modo escuro</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="topo" aria-labelledby="nome-carro">
+    <div class="titulo">
+      <h1 id="nome-carro">Carros</h1>
+      <p class="versao" id="versao"></p>
+    </div>
+
+    <div class="vitrine">
+      <div class="palco" id="palco" role="group" aria-label="Fotos do carro. Arraste para dar a volta."></div>
+      <p class="legenda" id="legenda" aria-live="polite"></p>
+      <div class="controle" id="controle" hidden>
+        <p class="dica" id="dica">Arraste o botão azul para dar a volta no carro.</p>
+        <div class="giro">
+          <span class="trilha"><i id="enche"></i></span>
+          <span class="paradas" id="paradas" aria-hidden="true"></span>
+          <input id="giro" type="range" min="0" max="500" step="1" value="0" aria-label="Dar a volta no carro">
+        </div>
+      </div>
+    </div>
+
+    <div class="oferta">
+      <p class="resumo" id="resumo"></p>
+      <p class="preco" id="preco"></p>
+      <p class="data-preco" id="data-preco" hidden></p>
+      <ul class="condicoes" id="condicoes"></ul>
+      <div class="acoes">
+        <a class="botao" id="chamar" href="#">Chamar o Victor sobre este carro</a>
+        <a class="botao claro" href="#pergunte">Marcar o que quero saber</a>
+        <a class="link" id="ver-outros" href="#carros" hidden>Ver os outros carros</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pergunte" id="pergunte" aria-labelledby="t-pergunte">
+    <div class="victor">
+      <div class="foto-victor" id="foto-victor"></div>
+      <div class="fala">
+        <h2 id="t-pergunte">Antes de comprar, eu explico.</h2>
+        <p>Oi, eu sou o Victor. Vendo carros na Chevrolet Automec, em Indaiatuba.</p>
+        <p>Comprar carro dá dúvida. Marque abaixo o que você quer saber e a mensagem chega pronta no meu WhatsApp.</p>
+      </div>
+    </div>
+
+    <form class="ferramenta" id="form" autocomplete="off">
+      <fieldset class="quero">
+        <legend>O que você quer saber sobre o <span id="carro-form">carro</span>?</legend>
+        <p class="sub">Marque quantas quiser.</p>
+        <label class="opcao"><input type="checkbox" name="quero" value="parcela" data-msg="a parcela"><span class="caixa"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="texto"><b>A parcela</b><small>Eu simulo entrada e prazo com você.</small></span></label>
+        <label class="opcao"><input type="checkbox" name="quero" value="garantia" data-msg="a garantia"><span class="caixa"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="texto"><b>A garantia</b><small>Explico o que ela cobre.</small></span></label>
+        <label class="opcao"><input type="checkbox" name="quero" value="itens" data-msg="o que vem no carro"><span class="caixa"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="texto"><b>O que vem no carro</b><small>Mostro item por item.</small></span></label>
+        <label class="opcao"><input type="checkbox" name="quero" value="troca" data-msg="a troca"><span class="caixa"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="texto"><b>A troca</b><small>Aceito o seu usado na troca.</small></span></label>
+      </fieldset>
+
+      <fieldset class="usado" id="usado" hidden>
+        <legend>Seu usado, se tiver</legend>
+        <label>Modelo<input type="text" name="modelo" maxlength="40" placeholder="Ex.: Onix 1.0" autocomplete="off"></label>
+        <label>Ano<input type="text" name="ano" maxlength="4" inputmode="numeric" placeholder="Ex.: 2018" autocomplete="off"></label>
+        <label>Km<input type="text" name="km" maxlength="7" inputmode="numeric" placeholder="Ex.: 62000" autocomplete="off"></label>
+      </fieldset>
+
+      <label class="nome-campo">Seu nome, se quiser<input type="text" name="nome" maxlength="30" autocomplete="given-name"></label>
+    </form>
+
+    <aside class="mensagem" aria-labelledby="t-msg">
+      <h3 id="t-msg">A mensagem que vai para o Victor</h3>
+      <p class="balao" id="previa" aria-live="polite"></p>
+      <a class="botao grande" id="enviar" href="#"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>Mandar no WhatsApp</span></a>
+      <p class="nota">O WhatsApp abre com o texto pronto. Você lê e toca em enviar.</p>
+    </aside>
+  </section>
+
+  <section class="dentro" id="dentro" aria-labelledby="t-dentro">
+    <h2 id="t-dentro">Por dentro</h2>
+    <div class="trilho" id="trilho"></div>
+    <div class="lista-itens" id="bloco-itens">
+      <h3 id="t-itens">O que vem no carro</h3>
+      <ul class="itens" id="itens"></ul>
+    </div>
+    <div class="falta-garantia" id="garantia"></div>
+  </section>
+
+  <section class="carros" id="carros" aria-labelledby="t-carros" hidden>
+    <h2 id="t-carros">Carros à venda</h2>
+    <div class="fila" id="fila"></div>
+  </section>
+
+  <section class="onde" id="onde" aria-labelledby="t-onde">
+    <h2 id="t-onde">Onde eu estou</h2>
+    <address id="endereco"></address>
+    <p class="horario" id="horario"></p>
+    <div class="acoes">
+      <a class="botao" id="mapa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Abrir no mapa</span></a>
+      <a class="botao claro" id="instagram" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Victor Dias · Chevrolet Automec · Indaiatuba, SP</p>
+  <p id="ficha-loja"></p>
+</footer>
+
+<div class="barra" id="barra" inert>
+  <p><span id="barra-nome"></span><strong id="barra-preco"></strong></p>
+  <a class="botao" id="barra-botao" href="#">Chamar o Victor</a>
+</div>
+
+<dialog id="galeria" aria-label="Fotos do carro">
+  <img alt="">
+  <p class="gal-legenda"></p>
+  <button type="button" class="gal-x fechar" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button type="button" class="gal-seta volta" data-passo="-1" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button>
+  <button type="button" class="gal-seta segue" data-passo="1" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+</dialog>
+</body>
+</html>
